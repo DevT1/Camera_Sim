@@ -12,13 +12,15 @@ class Vector2D
     double get_Y( void );
     double get_Mag( void );
     double get_dot_product(Vector2D& other_vec);
-    void multiply(int num);
-    void divide(int num);
+    void multiply_by(int num);
+    void divide_by(int num);
 
     //Vector Funcs
     Vector2D normalize( void );
     Vector2D add(Vector2D* other_vec);
     Vector2D subtract(Vector2D* other_vec);
+    bool     isEqualTo(Vector2D* other_vec);
+    Vector2D get_cross_product(Vector2D* other_vec);
 
     private:
     double x;

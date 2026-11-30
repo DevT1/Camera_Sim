@@ -28,13 +28,13 @@ double Vector2D::get_Mag()
     return answer;
 }
 
-void Vector2D::multiply(int num)
+void Vector2D::multiply_by(int num)
 {
     x *= num;
     y *= num;
 }
 
-void Vector2D::divide(int num)
+void Vector2D::divide_by(int num)
 {
     if(num == 0)
     {
@@ -52,7 +52,7 @@ double Vector2D::get_dot_product(Vector2D& other_vec)
     return x_dot + y_dot;
 }
 
-Vector2D Vector2D::normalize()
+Vector2D Vector2D::normalize(void)
 {
     float x_normal = 0.0;
     float y_normal = 0.0;
@@ -79,10 +79,15 @@ Vector2D Vector2D::add(Vector2D* other_vec)
     return resultant;
 }
 
-Vector2D Vector2D::subtract(Vector2D*other_vec)
+Vector2D Vector2D::subtract(Vector2D* other_vec)
 {
     double new_x = x - other_vec->get_X();
     double new_y = y - other_vec->get_Y();
     Vector2D new_vec = Vector2D(new_x, new_y);
     return new_vec;
+}
+
+bool Vector2D::isEqualTo(Vector2D* other_vec)
+{
+    return (x == other_vec -> get_X()) && (y == other_vec -> get_Y());
 }
